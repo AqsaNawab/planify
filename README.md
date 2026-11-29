@@ -4,6 +4,12 @@ Planify is a full stack task manager. A JavaScript frontend talks to a Node.js a
 
 Built as part of my full stack development internship at Progree.
 
+## Demo
+
+![Planify dashboard](demo/dashboard.png)
+
+![Tasks stored in MySQL](demo/database.png)
+
 ## Features
 
 - Create, read, update and delete tasks (full CRUD)
