@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planify</title>
+  <meta name="description" content="A full stack task planner built with Node.js, Express and SQLite.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1><span class="mark" aria-hidden="true">PL</span> Planify</h1>
+      <button class="btn primary" id="new-task" type="button">+ New task</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="num" id="stat-total">0</span><span class="lbl">Total</span></div>
+      <div class="stat"><span class="num" id="stat-todo">0</span><span class="lbl">To do</span></div>
+      <div class="stat"><span class="num" id="stat-progress">0</span><span class="lbl">In progress</span></div>
+      <div class="stat"><span class="num" id="stat-done">0</span><span class="lbl">Done</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <label class="sr-only" for="search">Search tasks</label>
+      <input id="search" type="search" placeholder="Search tasks" autocomplete="off">
+      <label class="sr-only" for="filter-priority">Filter by priority</label>
+      <select id="filter-priority">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </section>
+
+    <p id="message" class="message" role="status" hidden></p>
+
+    <section class="board" id="board" aria-label="Task board">
+      <div class="column" data-status="todo">
+        <h2>To do <span class="count" data-count="todo">0</span></h2>
+        <ul class="list" data-list="todo"></ul>
+      </div>
+      <div class="column" data-status="in-progress">
+        <h2>In progress <span class="count" data-count="in-progress">0</span></h2>
+        <ul class="list" data-list="in-progress"></ul>
+      </div>
+      <div class="column" data-status="done">
+        <h2>Done <span class="count" data-count="done">0</span></h2>
+        <ul class="list" data-list="done"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="task-dialog">
+    <form id="task-form" method="dialog" novalidate>
+      <h2 id="dialog-title">New task</h2>
+
+      <label for="f-title">Title</label>
+      <input id="f-title" name="title" type="text" maxlength="120" required>
+
+      <label for="f-description">Description</label>
+      <textarea id="f-description" name="description" rows="3" maxlength="1000"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="f-status">Status</label>
+          <select id="f-status" name="status">
+            <option value="todo">To do</option>
+            <option value="in-progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-priority">Priority</label>
+          <select id="f-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-due">Due date</label>
+          <input id="f-due" name="due_date" type="date">
+        </div>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="cancel">Cancel</button>
+        <button class="btn primary" type="submit" id="save">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2>Delete this task?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn danger" value="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
